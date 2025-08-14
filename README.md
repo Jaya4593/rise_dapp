@@ -1,136 +1,162 @@
-<img width="1710" height="1107" alt="Screenshot 2025-08-05 at 11 09 43 PM" src="https://github.com/user-attachments/assets/701297f4-f8c2-4e12-b230-372bfa60b5f8" />
 # Aptos Resource Empire DApp
+
+A decentralized resource management and trading game built on the Aptos blockchain where players can gather resources and create trade offers with other players.
 
 ## Project Description
 
-The Aptos Resource Empire DApp is a decentralized application built on the Aptos blockchain that allows players to gather resources, trade with each other, and manage their in-game inventory. This project serves as a foundational example of a game built on the Aptos network, showcasing core concepts like resource management, player inventories, and peer-to-peer trading with a focus on an engaging and visually appealing user experience.
+Aptos Resource Empire DApp is a blockchain-based resource management game that allows players to gather valuable resources (wood, stone, and gold) and engage in peer-to-peer trading. The game leverages the Aptos blockchain's capabilities to provide transparent, secure, and decentralized gameplay where all player actions and trades are recorded immutably on-chain.
 
 ## Project Vision
 
-Our vision is to create a simple yet engaging on-chain game that demonstrates the capabilities of the Aptos blockchain for game development. We aim to provide a starting point for developers interested in building more complex and feature-rich games on Aptos, fostering a vibrant ecosystem of decentralized gaming.
+Our vision is to create an engaging, fair, and transparent resource management ecosystem where players can:
+- Build their resource empire through strategic gathering and trading
+- Participate in a player-driven economy with real ownership of digital assets
+- Experience blockchain gaming with minimal friction and maximum security
+- Foster a community-driven marketplace where supply and demand determine value
+
+The game aims to demonstrate the potential of blockchain technology in creating truly decentralized gaming experiences where players have full control over their in-game assets.
 
 ## Key Features
 
-### Core Functionality
+### 🎮 **Resource Gathering System**
+- Gather three types of resources: Wood, Stone, and Gold
+- Time-based cooldown mechanism (60 seconds between gatherings)
+- Starting resources provided to new players (100 Wood, 50 Stone, 10 Gold)
+- Incremental resource collection (10 Wood, 5 Stone, 1 Gold per gathering)
 
-*   **Resource Gathering:** Players can gather basic resources like wood, stone, and gold.
-*   **Player Inventory:** Each player has an on-chain inventory to store their gathered resources.
-*   **Trading:** Players can create trade offers to exchange resources with other players.
-*   **Event Tracking:** The contract emits events for resource gathering and trade offer creation, allowing for easy tracking of in-game activities.
+### 💼 **Player Inventory Management**
+- Personal inventory stored on-chain for each player
+- Real-time tracking of resource quantities
+- Automatic initialization for new players
+- Timestamp tracking for gathering cooldowns
 
-### Technical Features
+### 🤝 **Decentralized Trading System**
+- Create trade offers specifying offered and requested resources
+- Peer-to-peer trading without intermediaries
+- Resource validation before trade offer creation
+- Trade offers stored on-chain for transparency
 
-*   **Aptos Native:** Built using the Move language, specifically for the Aptos blockchain.
-*   **Resource Management:** Utilizes the Aptos resource model for secure and efficient management of player inventories and game state.
-*   **Type Safety:** Leverages Move's type system to prevent common vulnerabilities and ensure contract security.
+### 📊 **Event Tracking & Analytics**
+- Real-time event emission for resource gathering activities
+- Trade offer creation events for marketplace transparency
+- On-chain event history for game analytics
+- Player activity tracking
 
-### Frontend Enhancements
-
-*   **Modern Dark Theme:** A sophisticated and visually appealing dark theme for an immersive experience.
-*   **Intuitive Layout:** Improved layout and spacing for better readability and user interaction.
-*   **Dynamic UI:** Subtle animations and interactive elements to enhance user engagement.
-*   **Responsive Design:** Optimized for various screen sizes, providing a consistent experience across devices.
-
-### Security Features
-
-*   **Cooldown Mechanism:** A cooldown period is enforced for resource gathering to prevent abuse.
-*   **Balance Validation:** The contract checks if a player has sufficient resources before creating a trade offer.
-*   **Signer Validation:** All actions are validated to ensure they are performed by the legitimate owner of the account.
+### 🔒 **Security Features**
+- Resource amount validation before trades
+- Cooldown enforcement to prevent resource farming
+- Address-based access control
+- Input validation for trade parameters
 
 ## Future Scope
 
-### Short-term Enhancements
+### Phase 1: Enhanced Gameplay
+- **Resource Upgrades**: Implement tools and upgrades to increase gathering efficiency
+- **Building System**: Allow players to construct buildings that generate passive income
+- **Quest System**: Introduce missions and objectives for additional rewards
+- **Resource Rarity**: Implement rare resources with special properties
 
-*   **Accepting Trade Offers:** Implement the functionality for players to accept existing trade offers.
-*   **Canceling Trade Offers:** Allow players to cancel their own trade offers.
-*   **More Resources:** Introduce a wider variety of resources to gather and trade.
+### Phase 2: Advanced Trading
+- **Trade Execution**: Complete the trading system with automatic trade fulfillment
+- **Auction System**: Implement time-based auctions for rare resources
+- **Trade History**: Track and display historical trade data
+- **Price Discovery**: Implement dynamic pricing based on supply and demand
 
-### Medium-term Development
+### Phase 3: Social Features
+- **Guilds/Alliances**: Allow players to form groups for collaborative gameplay
+- **Leaderboards**: Ranking system based on resource wealth and trading success
+- **Social Trading**: Share and discover popular trade offers
+- **Achievement System**: Reward players for milestones and accomplishments
 
-*   **Crafting:** Allow players to combine resources to craft new items.
-*   **Building:** Enable players to build structures that provide in-game benefits.
-*   **Player vs. Player (PvP):** Introduce mechanics for players to compete against each other.
+### Phase 4: Advanced Economics
+- **Resource Consumption**: Implement ways to use resources for upgrades and buildings
+- **Economic Balancing**: Dynamic resource generation rates based on player activity
+- **Seasonal Events**: Limited-time events with special rewards and mechanics
+- **Cross-Chain Integration**: Explore bridging to other blockchain networks
 
-### Long-term Vision
+### Phase 5: Mobile & Web Integration
+- **Mobile App**: Native mobile application for iOS and Android
+- **Web Dashboard**: Comprehensive web interface for advanced trading and analytics
+- **API Development**: Public APIs for third-party integrations
+- **NFT Integration**: Convert rare resources or achievements into NFTs
 
-*   **Guilds and Alliances:** Allow players to form groups and collaborate.
-*   **Marketplace:** Create a decentralized marketplace for trading resources and items.
-*   **Governance:** Implement a governance model where players can vote on game updates and changes.
+## Contract Details
 
-## Ecosystem Integration
+### Module Information
+- **Module Name**: `resource_game::resource_manager`
+- **Blockchain**: Aptos
+- **Language**: Move
 
-*   **Wallet Compatibility:** Seamless integration with popular Aptos wallets.
-*   **Explorer Integration:** On-chain data can be viewed on any Aptos block explorer.
-*   **Developer Tools:** The modular design of the contract makes it easy for other developers to build upon and integrate with.
+### Core Structures
 
-## Getting Started
-
-To run the Aptos Resource Empire DApp locally, follow these steps:
-
-### Prerequisites
-
-*   Node.js (v18 or higher)
-*   npm (v8 or higher)
-*   Aptos CLI (installed and configured)
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/SHANNUTHOTA/RISE-IN-APTOS.git
-cd RISE-IN-APTOS
+#### PlayerInventory
+```move
+struct PlayerInventory has key {
+    wood: u64,
+    stone: u64,
+    gold: u64,
+    last_gathered: u64,
+}
 ```
 
-### 2. Configure Aptos CLI
-
-Ensure your Aptos CLI is configured with a profile that has funds on the Devnet. If not, you can initialize a new profile:
-
-```bash
-aptos init --network devnet --private-key <YOUR_PRIVATE_KEY> --profile resource_game_profile
-```
-Replace `<YOUR_PRIVATE_KEY>` with your actual private key. This will also fund your account on Devnet if it's not already funded.
-
-### 3. Update Contract Address
-
-Update the `resource_game` address in `contracts/Move.toml` to match your Aptos account address.
-
-```toml
-[addresses]
-resource_game = "0x<YOUR_APTOS_ACCOUNT_ADDRESS>"
-```
-Replace `<YOUR_APTOS_ACCOUNT_ADDRESS>` with the address associated with your `resource_game_profile`.
-
-### 4. Publish the Smart Contract
-
-Navigate to the `contracts` directory and publish the Move contract:
-
-```bash
-cd contracts
-aptos move publish --profile resource_game_profile
+#### TradeOffer
+```move
+struct TradeOffer has key, store {
+    creator: address,
+    offered_resource: String,
+    offered_amount: u64,
+    requested_resource: String,
+    requested_amount: u64,
+}
 ```
 
-### 5. Install Frontend Dependencies
-
-Navigate to the `frontend` directory and install the dependencies:
-
-```bash
-cd ../frontend
-npm install
+#### GameState
+```move
+struct GameState has key {
+    trade_offers: vector<TradeOffer>,
+    resources_gathered_events: event::EventHandle<ResourcesGathered>,
+    trade_offer_created_events: event::EventHandle<TradeOfferCreated>,
+}
 ```
 
-### 6. Run the Frontend Application
+### Public Functions
 
-Start the development server:
+#### `init_player_inventory(sender: &signer)`
+Initializes a new player's inventory with starting resources:
+- Wood: 100
+- Stone: 50  
+- Gold: 10
 
-```bash
-npm run dev
-```
+#### `gather_resources(sender: &signer)`
+Allows players to gather resources with a 60-second cooldown:
+- Adds 10 Wood, 5 Stone, and 1 Gold to inventory
+- Emits ResourcesGathered event
+- Updates last_gathered timestamp
 
-The application should now be running at `http://localhost:5173` (or another port if 5173 is in use).
+#### `create_trade_offer(sender, offered_resource, offered_amount, requested_resource, requested_amount)`
+Creates a new trade offer:
+- Validates player has sufficient resources to offer
+- Deducts offered resources from player inventory
+- Stores trade offer in global state
+- Emits TradeOfferCreated event
 
-## Contributing
+### Events
 
-Contributions are welcome! Please feel free to submit issues or pull requests.
+- **ResourcesGathered**: Emitted when a player gathers resources
+- **TradeOfferCreated**: Emitted when a new trade offer is created
 
-## License
+### Error Codes
+- `1`: Cooldown period not met (60 seconds required between gatherings)
+- `2`: Insufficient resources for trade offer
+- `3`: Invalid resource type specified
 
-This project is licensed under the MIT License.
+### Dependencies
+- `std::string`: String handling utilities
+- `std::vector`: Vector operations
+- `aptos_framework::account`: Account management
+- `aptos_framework::event`: Event handling
+- `aptos_framework::signer`: Signer utilities
+- `aptos_framework::timestamp`: Timestamp functionality
+
+**TransactionImage**
+![alt text](image.png)

@@ -14,7 +14,7 @@ const { Option } = Select;
 const aptosConfig = new AptosConfig({ network: Network.DEVNET });
 const aptos = new Aptos(aptosConfig);
 
-const MODULE_ADDRESS = "0x7ca55747bec5befc784dd92b917e37a4ceb42a1d6693b9fd86422091cbe99907";
+const MODULE_ADDRESS = "0x497c534ba2bf9c0ea3c9089c117e7f7a3acec6a80fad2bc9ba156ac611873aac";
 
 interface PlayerResources {
   wood: number;
